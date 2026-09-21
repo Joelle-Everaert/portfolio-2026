@@ -1,0 +1,49 @@
+---
+import { Picture } from "astro:assets";
+import portrait from "@/assets/portrait.jpg";
+
+const blob = "rounded-[62%_38%_46%_54%/44%_60%_40%_56%] -rotate-8";
+---
+
+<section
+  id="intro"
+  class="grid sm:grid-cols-2 items-center gap-8 border-b border-ink-800 pt-8 pb-13 sm:gap-12 sm:pt-18 sm:pb-22"
+>
+  <div>
+    <p class="mb-6 animate-rise text-meta text-amber uppercase [animation-delay:200ms]">
+      Brussels, Belgium
+    </p>
+    <h1 class="font-display text-h1 font-medium text-sand-100">
+      <span class="block animate-rise [animation-delay:350ms]">Joelle</span>
+      <span class="block animate-rise [animation-delay:500ms]">Everaert</span>
+    </h1>
+    <div class="mt-8 h-0.5 w-[100px] origin-left animate-wipe bg-amber [animation-delay:800ms]"></div>
+    <p class="mt-6 flex animate-rise items-baseline gap-1 text-lead text-sand-500 [animation-delay:900ms]">
+      <span>Software engineer</span>
+      <span class="inline-block h-[0.9em] w-[3px] translate-y-0.5 animate-blink bg-amber"></span>
+    </p>
+    <!-- prettier-ignore -->
+    <p class="mt-7 max-w-prose animate-rise text-body text-pretty text-sand-400 [animation-delay:1050ms]">
+      Based in Brussels, I build web and mobile products at <a href="https://www.mbrella.eu" target="_blank" rel="noopener" class="text-amber transition-colors hover:text-amber-hover">Mbrella</a>, a SaaS platform for employee mobility, moving towards full-stack with AI-assisted development. Before tech I spent six years in banking and retail, then switched to web development in 2020.
+    </p>
+  </div>
+
+  <div class="relative mt-14 aspect-square w-[min(100%,380px)] animate-rise justify-self-center [animation-delay:600ms] sm:mt-0">
+    <div class:list={["absolute inset-[-8%_4%_4%_6%] bg-cream", blob]}></div>
+    <div class:list={["absolute inset-[-14%_0_0_0] overflow-hidden", blob]}>
+      <Picture
+        src={portrait}
+        formats={["avif"]}
+        fallbackFormat="webp"
+        width={1200}
+        widths={[450, 900, 1200]}
+        sizes="(max-width: 420px) 110vw, 430px"
+        quality={90}
+        alt="Joelle Everaert"
+        loading="eager"
+        fetchpriority="high"
+        class="h-[117.3%] w-[104.2%] max-w-none scale-108 rotate-8 object-cover object-[50%_8%] contrast-105"
+      />
+    </div>
+  </div>
+</section>

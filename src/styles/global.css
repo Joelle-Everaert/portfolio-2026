@@ -50,8 +50,6 @@
 
   --container-shell: 1120px;
   --container-prose: 520px;
-  --spacing-shell: 32px;
-  --spacing-shell-sm: 20px;
 
   --shadow-panel: 0 24px 48px -24px oklch(0 0 0 / 0.8);
   --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
@@ -188,7 +186,22 @@
   * {
     @apply border-border outline-ring/50;
   }
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     @apply bg-ink-950 font-sans text-sand-200 antialiased;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  html {
+    scroll-behavior: auto;
   }
 }
