@@ -2,11 +2,13 @@
 import Layout from "@/layouts/Layout.astro";
 import { Header } from "@/components/Header";
 import Hero from "@/components/Hero.astro";
+import { SectionRail } from "@/components/SectionRail";
 import { SECTIONS } from "@/lib/constants";
 ---
 
 <Layout title="Portfolio 2026">
   <Header client:load />
+  <SectionRail client:load />
   <main class="mx-auto max-w-shell px-5 sm:px-8">
     <Hero />
     {SECTIONS.filter((id) => id !== "intro").map((id) => (

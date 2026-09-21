@@ -9,6 +9,10 @@
 
 Run `pnpm lint`, `pnpm format:check` and `pnpm check` before shipping.
 
+## Git
+
+Never commit or push without explicit permission from the user, even when a task looks finished.
+
 ## Development
 
 When starting the dev server, use background mode:

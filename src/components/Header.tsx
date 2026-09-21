@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { SECTIONS } from "@/lib/constants";
+import { sectionLabel } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
-
-const label = (id: string) => id[0].toUpperCase() + id.slice(1);
 
 const bar =
   "h-0.5 w-6 rounded-[1px] bg-sand-300 transition-all duration-300 group-hover:bg-sand-50";
@@ -41,7 +40,7 @@ export function Header() {
         section === id ? "text-amber" : "text-sand-500",
       )}
     >
-      {label(id)}
+      {sectionLabel(id)}
     </a>
   ));
 
