@@ -1,0 +1,20 @@
+---
+import { getImage } from "astro:assets";
+import { ProjectList } from "@/components/ProjectList";
+import { PROJECTS } from "@/lib/projects";
+
+const projects = await Promise.all(
+  PROJECTS.map(async ({ image, ...project }) => ({
+    ...project,
+    image: (await getImage({ src: image, width: 1200, format: "webp" })).src,
+  })),
+);
+---
+
+<section
+  id="projects"
+  class="scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+>
+  <h2 class="mb-9 text-meta text-amber uppercase">Projects</h2>
+  <ProjectList client:visible projects={projects} />
+</section>

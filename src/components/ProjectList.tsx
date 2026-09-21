@@ -1,0 +1,105 @@
+import { useState } from "react";
+import type { PROJECTS } from "@/lib/projects";
+import { cn } from "@/lib/utils";
+
+type Project = Omit<(typeof PROJECTS)[number], "image"> & { image: string };
+
+const isWide = () => window.matchMedia("(min-width: 900px)").matches;
+
+const Description = ({ project }: { project: Project }) => (
+  <p className="text-caption text-pretty text-sand-400">
+    {project.description}
+  </p>
+);
+
+export function ProjectList({ projects }: { projects: Project[] }) {
+  const [active, setActive] = useState(0);
+  const current = projects[active];
+
+  return (
+    <div className="grid items-start wide:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] wide:gap-14">
+      <ol className="border-b border-ink-800">
+        {projects.map((project, i) => {
+          const isActive = i === active;
+          return (
+            <li
+              key={project.title}
+              onMouseEnter={() => isWide() && setActive(i)}
+              onClick={() => setActive(i)}
+              className="group border-t border-ink-800 py-6"
+            >
+              <div className="grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-6 transition-transform duration-300 wide:group-hover:translate-x-3">
+                <span
+                  className={cn(
+                    "font-display text-xs tracking-wider transition-colors duration-300",
+                    isActive ? "text-amber" : "text-sand-700",
+                  )}
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <div className="flex flex-col gap-2.5">
+                  <h3>
+                    <button
+                      type="button"
+                      aria-expanded={isActive}
+                      className={cn(
+                        "text-left font-display text-h3 font-medium transition-colors duration-300 outline-none focus-visible:ring-3 focus-visible:ring-ring/50",
+                        isActive ? "text-sand-100" : "text-sand-700",
+                      )}
+                    >
+                      {project.title}
+                    </button>
+                  </h3>
+                  <span className="flex flex-wrap items-baseline gap-3.5 text-meta tracking-normal text-sand-600">
+                    <span>{project.meta}</span>
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={(e) => e.stopPropagation()}
+                      className="text-amber hover:text-amber-soft"
+                    >
+                      See it live
+                    </a>
+                  </span>
+                </div>
+                {isActive && (
+                  <div className="col-start-2 grid gap-3.5 pt-2 wide:hidden">
+                    <a
+                      href={project.url}
+                      target="_blank"
+                      rel="noopener"
+                      onClick={(e) => e.stopPropagation()}
+                      className="block overflow-hidden rounded-md border border-ink-700"
+                    >
+                      <img
+                        src={project.image}
+                        alt={project.alt}
+                        className="aspect-4/3 w-full object-cover object-top"
+                      />
+                    </a>
+                    <Description project={project} />
+                  </div>
+                )}
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div className="sticky top-24 hidden flex-col gap-5 wide:flex">
+        <div className="aspect-4/3 overflow-hidden rounded-lg border border-ink-700 bg-ink-975 shadow-preview">
+          <img
+            key={current.image}
+            src={current.image}
+            alt={current.alt}
+            className="size-full animate-fade-in object-cover object-top"
+          />
+        </div>
+        <div key={current.title} className="min-h-24 animate-fade-up">
+          <Description project={current} />
+        </div>
+      </div>
+    </div>
+  );
+}
