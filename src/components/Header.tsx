@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { CV, SOCIALS } from "@/lib/contact";
 import { sectionLabel } from "@/lib/helpers";
@@ -17,6 +17,7 @@ const drawerLink = cn(
 export function Header() {
   const { section } = useActiveSection();
   const [open, setOpen] = useState(false);
+  const burgerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     if (!open) return;
@@ -24,7 +25,12 @@ export function Header() {
     const main = document.querySelector("main");
     root.style.overflow = "hidden";
     main?.setAttribute("inert", "");
-    const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const close = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      setOpen(false);
+      // The drawer becomes inert, so focus would otherwise be lost.
+      burgerRef.current?.focus();
+    };
     document.addEventListener("keydown", close);
     return () => {
       root.style.overflow = "";
@@ -56,6 +62,7 @@ export function Header() {
         </div>
 
         <button
+          ref={burgerRef}
           type="button"
           aria-label="Menu"
           aria-expanded={open}
@@ -139,7 +146,7 @@ export function Header() {
                   <span
                     className={cn(
                       "font-display text-eyebrow",
-                      !active && "opacity-45",
+                      !active && "opacity-70",
                     )}
                   >
                     {String(i + 1).padStart(2, "0")}

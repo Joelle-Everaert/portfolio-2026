@@ -38,7 +38,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                 <span
                   className={cn(
                     "font-display text-eyebrow transition-colors duration-300",
-                    isActive ? "text-amber" : "text-sand-700",
+                    isActive ? "text-amber" : "text-sand-600",
                   )}
                 >
                   {String(i + 1).padStart(2, "0")}
