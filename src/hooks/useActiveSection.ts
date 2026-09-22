@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import { SECTIONS, type Section } from "@/lib/sections";
 
-function visibleHeight(el: HTMLElement) {
-  const { top, bottom } = el.getBoundingClientRect();
-  return Math.max(0, Math.min(bottom, window.innerHeight) - Math.max(top, 0));
-}
-
 export function useActiveSection() {
   const [section, setSection] = useState<Section>("intro");
   const [pastHero, setPastHero] = useState(false);
@@ -16,19 +11,14 @@ export function useActiveSection() {
         window.innerHeight + window.scrollY >=
         document.documentElement.scrollHeight - 2;
 
-      let best: Section = SECTIONS[0];
-      let bestHeight = -1;
+      // The active section is the last one whose top has crossed 40% of the viewport.
+      let current: Section = SECTIONS[0];
       for (const id of SECTIONS) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const height = visibleHeight(el);
-        if (height > bestHeight) {
-          best = id;
-          bestHeight = height;
-        }
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= window.innerHeight * 0.4) current = id;
       }
 
-      setSection(atBottom ? SECTIONS[SECTIONS.length - 1] : best);
+      setSection(atBottom ? SECTIONS[SECTIONS.length - 1] : current);
 
       const intro = document.getElementById("intro");
       setPastHero(

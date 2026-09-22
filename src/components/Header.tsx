@@ -48,7 +48,7 @@ export function Header() {
     <header className="sticky top-0 z-40 animate-rise bg-ink-950 [animation-delay:100ms] [animation-duration:800ms] sm:static sm:bg-transparent">
       <nav
         ref={navRef}
-        className="relative mx-auto flex max-w-shell items-center justify-end px-5 py-4 text-[13px] sm:px-8 sm:py-7 sm:text-sm"
+        className="relative mx-auto flex max-w-shell items-center justify-end px-5 py-4 text-caption sm:px-8 sm:py-7 sm:text-base"
       >
         <div className="hidden items-center gap-7 sm:flex">{links}</div>
 
