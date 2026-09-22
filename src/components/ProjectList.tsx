@@ -18,7 +18,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
 
   return (
     <div className="grid items-start wide:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] wide:gap-14">
-      <ol className="border-b border-ink-800">
+      <ol>
         {projects.map((project, i) => {
           const isActive = i === active;
           return (
@@ -26,12 +26,12 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               key={project.title}
               onMouseEnter={() => isWide() && setActive(i)}
               onClick={() => setActive(i)}
-              className="group border-t border-ink-800"
+              className="group"
             >
               <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-x-6 py-6 transition-transform duration-300 wide:group-hover:translate-x-3">
                 <span
                   className={cn(
-                    "font-display text-xs tracking-wider transition-colors duration-300",
+                    "font-display text-eyebrow transition-colors duration-300",
                     isActive ? "text-amber" : "text-sand-700",
                   )}
                 >
@@ -57,7 +57,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                       target="_blank"
                       rel="noopener"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-amber hover:text-amber-soft wide:after:absolute wide:after:inset-0"
+                      className="text-amber transition-colors hover:text-amber-hover wide:after:absolute wide:after:inset-0"
                     >
                       See it live
                     </a>
