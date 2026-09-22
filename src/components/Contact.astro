@@ -1,0 +1,55 @@
+---
+import { buttonVariants } from "@/components/ui/button";
+import { REVEAL } from "@/lib/helpers";
+import { cn } from "@/lib/utils";
+
+const links = [
+  { label: "GitHub", href: "https://github.com/Joelle-Everaert" },
+  { label: "LinkedIn", href: "https://www.linkedin.com/in/joelle-everaert" },
+];
+---
+
+<section
+  id="contact"
+  data-reveal
+  class="group flex scroll-mt-16 flex-col items-start gap-6 pt-14 pb-12 sm:scroll-mt-0 sm:pt-22 sm:pb-18"
+>
+  <p class:list={["text-meta text-amber uppercase", REVEAL]}>Contact</p>
+  <h2
+    class:list={[
+      "font-display text-h2 font-medium text-pretty text-sand-100",
+      REVEAL,
+    ]}
+    style="--i: 1"
+  >
+    Want to collaborate?
+    <br />
+    Let's have a chat.
+  </h2>
+  <div class={REVEAL} style="--i: 2">
+    <a
+      href="mailto:joelle.everaert@gmail.com"
+      class={cn(
+        buttonVariants(),
+        "h-auto min-h-12 rounded-sm px-6.5 py-3.5 text-base font-semibold hover:bg-amber-soft",
+      )}
+    >
+      Send me an email
+    </a>
+  </div>
+  <footer class="mt-12 flex w-full flex-wrap justify-between gap-6 border-t border-ink-800 pt-6 text-small text-sand-600">
+    <div class="flex gap-6">
+      {links.map(({ label, href }) => (
+        <a
+          href={href}
+          target="_blank"
+          rel="noopener"
+          class="text-sand-500 transition-colors hover:text-amber-link"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+    <span>© Joelle Everaert {new Date().getFullYear()}</span>
+  </footer>
+</section>
