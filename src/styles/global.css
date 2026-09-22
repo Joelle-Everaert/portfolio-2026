@@ -45,6 +45,12 @@
   --text-h4: 18px;
   --text-h4--line-height: 1.1;
   --text-h4--letter-spacing: -0.015em;
+  --text-skill: clamp(16px, 1.9vw, 22px);
+  --text-skill--line-height: 1.1;
+  --text-skill--letter-spacing: -0.02em;
+  --text-skill-lg: clamp(26px, 3.4vw, 44px);
+  --text-skill-lg--line-height: 1.1;
+  --text-skill-lg--letter-spacing: -0.02em;
   --text-h3: clamp(26px, 3.4vw, 40px);
   --text-h3--line-height: 1;
   --text-h3--letter-spacing: -0.025em;
@@ -62,6 +68,7 @@
 
   --container-shell: 1120px;
   --container-prose: 520px;
+  --container-skills: 960px;
 
   --shadow-panel: 0 24px 48px -24px oklch(0 0 0 / 0.8);
   --shadow-preview: 0 40px 80px -40px oklch(0 0 0 / 0.9);

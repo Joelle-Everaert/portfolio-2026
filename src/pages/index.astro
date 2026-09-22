@@ -4,8 +4,8 @@ import { Header } from "@/components/Header";
 import Hero from "@/components/Hero.astro";
 import Projects from "@/components/Projects.astro";
 import Experience from "@/components/Experience.astro";
+import Skills from "@/components/Skills.astro";
 import { SectionRail } from "@/components/SectionRail";
-import { SECTIONS } from "@/lib/sections";
 ---
 
 <Layout title="Portfolio 2026">
@@ -15,10 +15,10 @@ import { SECTIONS } from "@/lib/sections";
     <Hero />
     <Projects />
     <Experience />
-    {SECTIONS.filter(
-      (id) => !["intro", "projects", "experience"].includes(id),
-    ).map((id) => (
-      <section id={id} class="min-h-screen scroll-mt-16 sm:scroll-mt-0" />
-    ))}
+    <Skills />
+    <section
+      id="contact"
+      class="min-h-screen scroll-mt-16 sm:scroll-mt-0"
+    ></section>
   </main>
 </Layout>
