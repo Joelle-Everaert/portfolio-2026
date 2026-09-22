@@ -3,7 +3,6 @@ import { SECTIONS, type Section } from "@/lib/sections";
 
 export function useActiveSection() {
   const [section, setSection] = useState<Section>("intro");
-  const [pastHero, setPastHero] = useState(false);
 
   useEffect(() => {
     const update = () => {
@@ -19,12 +18,6 @@ export function useActiveSection() {
       }
 
       setSection(atBottom ? SECTIONS[SECTIONS.length - 1] : current);
-
-      const intro = document.getElementById("intro");
-      setPastHero(
-        !!intro &&
-          intro.getBoundingClientRect().bottom < window.innerHeight / 2,
-      );
     };
 
     update();
@@ -36,5 +29,5 @@ export function useActiveSection() {
     };
   }, []);
 
-  return { section, pastHero };
+  return { section, pastHero: section !== "intro" };
 }
