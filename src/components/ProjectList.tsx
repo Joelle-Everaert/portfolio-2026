@@ -26,9 +26,9 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               key={project.title}
               onMouseEnter={() => isWide() && setActive(i)}
               onClick={() => setActive(i)}
-              className="group border-t border-ink-800 py-6"
+              className="group border-t border-ink-800"
             >
-              <div className="grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-6 transition-transform duration-300 wide:group-hover:translate-x-3">
+              <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-6 py-6 transition-transform duration-300 wide:group-hover:translate-x-3">
                 <span
                   className={cn(
                     "font-display text-xs tracking-wider transition-colors duration-300",
@@ -57,7 +57,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                       target="_blank"
                       rel="noopener"
                       onClick={(e) => e.stopPropagation()}
-                      className="text-amber hover:text-amber-soft"
+                      className="text-amber hover:text-amber-soft wide:after:absolute wide:after:inset-0"
                     >
                       See it live
                     </a>
@@ -88,14 +88,19 @@ export function ProjectList({ projects }: { projects: Project[] }) {
       </ol>
 
       <div className="sticky top-24 hidden flex-col gap-5 wide:flex">
-        <div className="aspect-4/3 overflow-hidden rounded-lg border border-ink-700 bg-ink-975 shadow-preview">
+        <a
+          href={current.url}
+          target="_blank"
+          rel="noopener"
+          className="aspect-4/3 overflow-hidden rounded-lg border border-ink-700 bg-ink-975 shadow-preview"
+        >
           <img
             key={current.image}
             src={current.image}
             alt={current.alt}
             className="size-full animate-fade-in object-cover object-top"
           />
-        </div>
+        </a>
         <div key={current.title} className="min-h-24 animate-fade-up">
           <Description project={current} />
         </div>
