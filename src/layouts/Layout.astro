@@ -4,9 +4,12 @@ import "@/styles/global.css";
 
 interface Props {
   title: string;
+  description: string;
 }
 
-const { title } = Astro.props;
+const { title, description } = Astro.props;
+const url = new URL(Astro.url.pathname, Astro.site);
+const image = new URL("/og.jpg", Astro.site);
 ---
 
 <html lang="en">
@@ -14,11 +17,27 @@ const { title } = Astro.props;
     <meta charset="utf-8" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="/delta.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <Font cssVariable="--font-unbounded" preload />
     <Font cssVariable="--font-manrope" preload />
     <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={url} />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Joelle Everaert" />
+    <meta property="og:url" content={url} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="Joelle Everaert, software engineer in Brussels"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
     <script is:inline>
       // Reveal styles only hide content when the observer can show it again.
       if ("IntersectionObserver" in window)

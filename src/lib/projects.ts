@@ -34,7 +34,7 @@ export const PROJECTS = [
   {
     title: "Portfolio 2024",
     meta: "Side project · Website · 2024",
-    url: "https://joelle-everaert.com/",
+    url: "https://portfolio-2024.joelle-everaert.com/",
     image: portfolio2024,
     alt: "Hero of the 2024 portfolio: name and job title over a glowing blue grid",
     description:
