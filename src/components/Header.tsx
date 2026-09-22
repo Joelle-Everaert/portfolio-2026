@@ -6,6 +6,13 @@ import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 const bar = "h-0.5 rounded-[1px] transition-all duration-300";
+// The global amber focus ring is invisible on the amber drawer.
+const drawerFocus =
+  "rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink-950";
+const drawerLink = cn(
+  "opacity-70 transition-opacity hover:opacity-100 focus-visible:opacity-100",
+  drawerFocus,
+);
 
 export function Header() {
   const { section } = useActiveSection();
@@ -14,11 +21,14 @@ export function Header() {
   useEffect(() => {
     if (!open) return;
     const root = document.documentElement;
+    const main = document.querySelector("main");
     root.style.overflow = "hidden";
+    main?.setAttribute("inert", "");
     const close = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
     document.addEventListener("keydown", close);
     return () => {
       root.style.overflow = "";
+      main?.removeAttribute("inert");
       document.removeEventListener("keydown", close);
     };
   }, [open]);
@@ -28,6 +38,55 @@ export function Header() {
   return (
     // No transform on the header itself: it would trap the fixed menu drawer inside it.
     <header className="sticky top-0 z-40 bg-ink-950 sm:static sm:bg-transparent">
+      {/* The nav comes first so the burger button precedes the drawer links in tab order. */}
+      <nav className="relative z-10 mx-auto flex max-w-shell animate-rise items-center justify-end px-5 py-4 [animation-delay:100ms] [animation-duration:800ms] sm:px-8 sm:py-7 sm:text-base">
+        <div className="hidden items-center gap-7 sm:flex">
+          {SECTIONS.map((id) => (
+            <a
+              key={id}
+              href={`#${id}`}
+              className={cn(
+                "transition-colors duration-300 hover:text-sand-50",
+                section === id ? "text-amber" : "text-sand-500",
+              )}
+            >
+              {sectionLabel(id)}
+            </a>
+          ))}
+        </div>
+
+        <button
+          type="button"
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+          className={cn(
+            "group -mr-2.5 flex size-11 cursor-pointer flex-col items-end justify-center gap-[5px] outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-3 sm:hidden",
+            open
+              ? "focus-visible:ring-ink-950/50"
+              : "focus-visible:ring-ring/50",
+          )}
+        >
+          <span
+            className={cn(
+              bar,
+              "w-6",
+              barColor,
+              open && "translate-y-[7px] rotate-45",
+            )}
+          />
+          <span className={cn(bar, "w-4", barColor, open && "opacity-0")} />
+          <span
+            className={cn(
+              bar,
+              "w-6",
+              barColor,
+              open && "-translate-y-[7px] -rotate-45",
+            )}
+          />
+        </button>
+      </nav>
+
       <div
         aria-hidden="true"
         onClick={() => setOpen(false)}
@@ -61,7 +120,13 @@ export function Header() {
                 <a
                   href={`#${id}`}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-ink-950/25 py-4"
+                  className={cn(
+                    "flex items-center justify-between border-b border-ink-950/25 py-4 transition-colors duration-300",
+                    active
+                      ? "text-ink-950"
+                      : "text-ink-950/80 hover:text-ink-950",
+                    drawerFocus,
+                  )}
                 >
                   <span
                     className={cn(
@@ -73,7 +138,7 @@ export function Header() {
                   </span>
                   <span
                     className={cn(
-                      "font-display text-xs tracking-wider",
+                      "font-display text-eyebrow",
                       !active && "opacity-45",
                     )}
                   >
@@ -91,72 +156,24 @@ export function Header() {
             open ? "opacity-100" : "opacity-0",
           )}
         >
-          <span className="flex gap-4 opacity-70">
+          <span className="flex gap-6">
             {SOCIALS.map(({ label, href }) => (
               <a
                 key={label}
                 href={href}
                 target="_blank"
                 rel="noopener"
-                className="hover:opacity-70"
+                className={drawerLink}
               >
                 {label}
               </a>
             ))}
           </span>
-          <a
-            href={CV}
-            target="_blank"
-            rel="noopener"
-            className="opacity-70 hover:opacity-100"
-          >
+          <a href={CV} target="_blank" rel="noopener" className={drawerLink}>
             Download CV →
           </a>
         </div>
       </div>
-
-      <nav className="relative mx-auto flex max-w-shell animate-rise items-center justify-end px-5 py-4 text-caption [animation-delay:100ms] [animation-duration:800ms] sm:px-8 sm:py-7 sm:text-base">
-        <div className="hidden items-center gap-7 sm:flex">
-          {SECTIONS.map((id) => (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={cn(
-                "transition-colors duration-300 hover:text-sand-50",
-                section === id ? "text-amber" : "text-sand-500",
-              )}
-            >
-              {sectionLabel(id)}
-            </a>
-          ))}
-        </div>
-
-        <button
-          type="button"
-          aria-label="Menu"
-          aria-expanded={open}
-          onClick={() => setOpen((o) => !o)}
-          className="group -mr-2.5 flex size-11 cursor-pointer flex-col items-end justify-center gap-[5px] outline-none [-webkit-tap-highlight-color:transparent] focus-visible:ring-3 focus-visible:ring-ring/50 sm:hidden"
-        >
-          <span
-            className={cn(
-              bar,
-              "w-6",
-              barColor,
-              open && "translate-y-[7px] rotate-45",
-            )}
-          />
-          <span className={cn(bar, "w-4", barColor, open && "opacity-0")} />
-          <span
-            className={cn(
-              bar,
-              "w-6",
-              barColor,
-              open && "-translate-y-[7px] -rotate-45",
-            )}
-          />
-        </button>
-      </nav>
     </header>
   );
 }

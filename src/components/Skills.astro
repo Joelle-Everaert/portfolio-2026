@@ -12,7 +12,7 @@ import { LANGUAGES, SKILLS } from "@/lib/skills";
   <ul
     role="list"
     class:list={[
-      "flex max-w-skills flex-wrap items-baseline gap-x-6 gap-y-2 font-display",
+      "flex max-w-skills flex-wrap items-baseline gap-x-6 gap-y-3 font-display",
       REVEAL,
     ]}
     style="--i: 1"
@@ -22,7 +22,7 @@ import { LANGUAGES, SKILLS } from "@/lib/skills";
         class:list={[
           "transition-colors duration-250 hover:text-amber",
           featured
-            ? "text-skill-lg font-medium text-sand-100"
+            ? "text-h3 font-medium text-sand-100"
             : "text-skill text-sand-600",
         ]}
       >

@@ -36,7 +36,7 @@ import { REVEAL } from "@/lib/helpers";
         ]}
         style={`--i: ${i + 1}`}
       >
-        <span class="col-start-2 row-start-1 self-center text-meta tracking-slight text-sand-600 group-first-of-type/entry:font-semibold group-first-of-type/entry:text-amber sm:col-start-1 sm:self-start sm:pt-0.5 sm:text-right sm:text-base sm:leading-tight">
+        <span class="col-start-2 row-start-1 self-center text-meta tracking-slight text-sand-600 group-first-of-type/entry:font-semibold group-first-of-type/entry:text-amber sm:col-start-1 sm:self-start sm:pt-0.5 sm:text-right sm:text-small sm:leading-tight">
           {entry.dates}
         </span>
         <span class="relative col-start-1 row-start-1 flex h-lh items-center justify-center text-h4 sm:col-start-2">
@@ -64,7 +64,7 @@ import { REVEAL } from "@/lib/helpers";
               · {entry.place}
             </p>
           ) : (
-            <p class="mt-1.5 max-w-prose text-small text-pretty text-sand-500">
+            <p class="mt-1.5 max-w-prose text-caption text-pretty text-sand-400">
               {entry.description}
             </p>
           )}

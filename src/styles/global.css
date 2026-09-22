@@ -20,7 +20,6 @@
   --color-amber: oklch(0.78 0.16 70);
   --color-amber-hover: oklch(0.86 0.15 72);
   --color-amber-soft: oklch(0.84 0.15 72);
-  --color-amber-link: oklch(0.86 0.14 75);
   --color-cream: oklch(0.93 0.02 80);
   --color-bronze: oklch(0.45 0.05 60);
 
@@ -48,9 +47,6 @@
   --text-skill: clamp(16px, 1.9vw, 22px);
   --text-skill--line-height: 1.1;
   --text-skill--letter-spacing: -0.02em;
-  --text-skill-lg: clamp(26px, 3.4vw, 44px);
-  --text-skill-lg--line-height: 1.1;
-  --text-skill-lg--letter-spacing: -0.02em;
   --text-h3: clamp(26px, 3.4vw, 40px);
   --text-h3--line-height: 1;
   --text-h3--letter-spacing: -0.025em;
@@ -61,19 +57,14 @@
   --text-h1--line-height: 0.98;
   --text-h1--letter-spacing: -0.03em;
 
-  --tracking-tightest: -0.03em;
-  --tracking-tighter: -0.025em;
-  --tracking-tight: -0.02em;
   --tracking-slight: 0.02em;
   --tracking-wide: 0.06em;
   --tracking-wider: 0.12em;
-  --tracking-widest: 0.18em;
 
   --container-shell: 1120px;
   --container-prose: 520px;
   --container-skills: 960px;
 
-  --shadow-panel: 0 24px 48px -24px oklch(0 0 0 / 0.8);
   --shadow-preview: 0 40px 80px -40px oklch(0 0 0 / 0.9);
   --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);
 

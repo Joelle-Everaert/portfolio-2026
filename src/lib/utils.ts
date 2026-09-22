@@ -14,7 +14,6 @@ export const cn = createCn({
             "body",
             "lead",
             "skill",
-            "skill-lg",
             "h4",
             "h3",
             "h2",
