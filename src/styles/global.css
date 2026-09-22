@@ -23,8 +23,8 @@
   --color-cream: oklch(0.93 0.02 80);
   --color-bronze: oklch(0.45 0.05 60);
 
-  --font-display: "Unbounded", sans-serif;
-  --font-sans: "Manrope", system-ui, sans-serif;
+  --font-display: var(--font-unbounded);
+  --font-sans: var(--font-manrope);
   --font-heading: var(--font-display);
 
   --text-meta: 13px;

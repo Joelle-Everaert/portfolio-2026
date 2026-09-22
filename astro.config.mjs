@@ -1,5 +1,5 @@
 // @ts-check
-import { defineConfig } from "astro/config";
+import { defineConfig, fontProviders } from "astro/config";
 
 import tailwindcss from "@tailwindcss/vite";
 import react from "@astrojs/react";
@@ -13,4 +13,23 @@ export default defineConfig({
   },
 
   integrations: [react()],
+
+  // Self-hosted at build time, so no render-blocking request to Google Fonts.
+  fonts: [
+    {
+      provider: fontProviders.google(),
+      name: "Unbounded",
+      cssVariable: "--font-unbounded",
+      weights: [400, 500, 600],
+      styles: ["normal"],
+    },
+    {
+      provider: fontProviders.google(),
+      name: "Manrope",
+      cssVariable: "--font-manrope",
+      weights: [400, 500, 600],
+      styles: ["normal"],
+      fallbacks: ["system-ui", "sans-serif"],
+    },
+  ],
 });
