@@ -1,0 +1,74 @@
+---
+import { EXPERIENCE } from "@/lib/experience";
+import { REVEAL } from "@/lib/helpers";
+---
+
+<section
+  id="experience"
+  data-reveal
+  class="group scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+>
+  <div class:list={["mb-9 flex items-baseline justify-between gap-6", REVEAL]}>
+    <h2 class="text-meta text-amber uppercase">Experience</h2>
+    <a
+      href="/cv-joelle-everaert.pdf"
+      target="_blank"
+      rel="noopener"
+      class="border-b border-ink-800 pb-0.5 text-small text-sand-500 transition-colors hover:border-amber hover:text-sand-100"
+    >
+      Download CV →
+    </a>
+  </div>
+
+  <ol class="relative grid grid-cols-[20px_minmax(0,1fr)] gap-x-3 sm:grid-cols-[minmax(120px,150px)_24px_minmax(0,1fr)] sm:gap-x-6">
+    <span
+      data-line
+      aria-hidden="true"
+      class="absolute top-[0.5lh] -bottom-[0.5lh] left-1/2 col-start-1 col-end-2 w-px sm:col-start-2 sm:col-end-3 origin-top bg-ink-700 text-h4 not-group-data-shown:scale-y-0 group-data-shown:animate-draw group-data-shown:[animation-delay:var(--reveal-delay,0s)]"
+      style={`grid-row: 1 / ${EXPERIENCE.length}`}
+    ></span>
+    {EXPERIENCE.map((entry, i) => (
+      <li
+        class:list={[
+          "group/entry col-span-full grid grid-cols-subgrid pb-10 last:pb-0",
+          REVEAL,
+        ]}
+        style={`--i: ${i + 1}`}
+      >
+        <span class="col-start-2 row-start-1 self-center text-meta tracking-slight text-sand-600 group-first-of-type/entry:font-semibold group-first-of-type/entry:text-amber sm:col-start-1 sm:self-start sm:pt-0.5 sm:text-right sm:text-base sm:leading-tight">
+          {entry.dates}
+        </span>
+        <span class="relative col-start-1 row-start-1 flex h-lh items-center justify-center text-h4 sm:col-start-2">
+          <span
+            class:list={[
+              "size-2.5 rounded-full ring-1 ring-offset-3 ring-offset-ink-950",
+              entry.company ? "bg-amber ring-amber" : "bg-bronze ring-bronze",
+            ]}
+          />
+        </span>
+        <div class="col-start-2 mt-2 sm:col-start-3 sm:row-start-1 sm:mt-0">
+          <h3 class="font-display text-h4 font-medium text-sand-100">
+            {entry.role}
+          </h3>
+          {entry.company ? (
+            <p class="mt-1.5 text-small text-sand-500">
+              <a
+                href={entry.url}
+                target="_blank"
+                rel="noopener"
+                class="text-amber transition-colors hover:text-amber-hover"
+              >
+                {entry.company}
+              </a>{" "}
+              · {entry.place}
+            </p>
+          ) : (
+            <p class="mt-1.5 max-w-prose text-small text-pretty text-sand-500">
+              {entry.description}
+            </p>
+          )}
+        </div>
+      </li>
+    ))}
+  </ol>
+</section>

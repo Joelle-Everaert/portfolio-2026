@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { SECTIONS, type Section } from "@/lib/constants";
+import { SECTIONS, type Section } from "@/lib/sections";
 
 function visibleHeight(el: HTMLElement) {
   const { top, bottom } = el.getBoundingClientRect();

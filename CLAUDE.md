@@ -15,13 +15,9 @@ Never commit or push without explicit permission from the user, even when a task
 
 ## Development
 
-When starting the dev server, use background mode:
+Never start the dev server yourself. When you need it running (for example to check a change in the browser), ask the user to start it with `pnpm dev`.
 
-```
-astro dev --background
-```
-
-Manage the background server with `astro dev stop`, `astro dev status`, and `astro dev logs`.
+You may check whether it is running with `pnpm astro dev status`.
 
 ## Documentation
 

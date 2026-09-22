@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { SECTIONS } from "@/lib/constants";
 import { sectionLabel } from "@/lib/helpers";
+import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 const bar =

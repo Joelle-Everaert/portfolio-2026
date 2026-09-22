@@ -1,6 +1,6 @@
 import { useActiveSection } from "@/hooks/useActiveSection";
-import { SECTIONS } from "@/lib/constants";
 import { sectionLabel } from "@/lib/helpers";
+import { SECTIONS } from "@/lib/sections";
 import { cn } from "@/lib/utils";
 
 export function SectionRail() {
