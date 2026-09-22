@@ -28,7 +28,7 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               onClick={() => setActive(i)}
               className="group border-t border-ink-800"
             >
-              <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-6 py-6 transition-transform duration-300 wide:group-hover:translate-x-3">
+              <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-x-6 py-6 transition-transform duration-300 wide:group-hover:translate-x-3">
                 <span
                   className={cn(
                     "font-display text-xs tracking-wider transition-colors duration-300",
@@ -63,24 +63,35 @@ export function ProjectList({ projects }: { projects: Project[] }) {
                     </a>
                   </span>
                 </div>
-                {isActive && (
-                  <div className="col-start-2 grid gap-3.5 pt-2 wide:hidden">
-                    <a
-                      href={project.url}
-                      target="_blank"
-                      rel="noopener"
-                      onClick={(e) => e.stopPropagation()}
-                      className="block overflow-hidden rounded-md border border-ink-700"
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.alt}
-                        className="aspect-4/3 w-full object-cover object-top"
-                      />
-                    </a>
-                    <Description project={project} />
+                <div
+                  inert={!isActive}
+                  className={cn(
+                    "col-start-2 grid transition-[grid-template-rows,opacity] duration-500 ease-reveal wide:hidden",
+                    isActive
+                      ? "grid-rows-[1fr] opacity-100"
+                      : "grid-rows-[0fr] opacity-0",
+                  )}
+                >
+                  <div className="min-h-0 overflow-hidden">
+                    <div className="grid gap-3.5 pt-8">
+                      <a
+                        href={project.url}
+                        target="_blank"
+                        rel="noopener"
+                        onClick={(e) => e.stopPropagation()}
+                        className="block overflow-hidden rounded-md border border-ink-700"
+                      >
+                        <img
+                          src={project.image}
+                          alt={project.alt}
+                          loading="lazy"
+                          className="aspect-4/3 w-full object-cover object-top"
+                        />
+                      </a>
+                      <Description project={project} />
+                    </div>
                   </div>
-                )}
+                </div>
               </div>
             </li>
           );

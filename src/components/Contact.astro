@@ -1,12 +1,8 @@
 ---
 import { buttonVariants } from "@/components/ui/button";
+import { EMAIL, SOCIALS } from "@/lib/contact";
 import { REVEAL } from "@/lib/helpers";
 import { cn } from "@/lib/utils";
-
-const links = [
-  { label: "GitHub", href: "https://github.com/Joelle-Everaert" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/joelle-everaert" },
-];
 ---
 
 <section
@@ -28,7 +24,7 @@ const links = [
   </h2>
   <div class={REVEAL} style="--i: 2">
     <a
-      href="mailto:joelle.everaert@gmail.com"
+      href={`mailto:${EMAIL}`}
       class={cn(
         buttonVariants(),
         "h-auto min-h-12 rounded-sm px-6.5 py-3.5 text-base font-semibold hover:bg-amber-soft",
@@ -39,7 +35,7 @@ const links = [
   </div>
   <footer class="mt-12 flex w-full flex-wrap justify-between gap-6 border-t border-ink-800 pt-6 text-small text-sand-600">
     <div class="flex gap-6">
-      {links.map(({ label, href }) => (
+      {SOCIALS.map(({ label, href }) => (
         <a
           href={href}
           target="_blank"

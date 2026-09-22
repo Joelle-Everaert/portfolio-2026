@@ -1,4 +1,5 @@
 ---
+import { CV } from "@/lib/contact";
 import { EXPERIENCE } from "@/lib/experience";
 import { REVEAL } from "@/lib/helpers";
 ---
@@ -11,7 +12,7 @@ import { REVEAL } from "@/lib/helpers";
   <div class:list={["mb-9 flex items-baseline justify-between gap-6", REVEAL]}>
     <h2 class="text-meta text-amber uppercase">Experience</h2>
     <a
-      href="/cv-joelle-everaert.pdf"
+      href={CV}
       target="_blank"
       rel="noopener"
       class="border-b border-ink-800 pb-0.5 text-small text-sand-500 transition-colors hover:border-amber hover:text-sand-100"
