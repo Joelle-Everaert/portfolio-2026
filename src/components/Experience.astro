@@ -6,7 +6,7 @@ import { REVEAL } from "@/lib/helpers";
 <section
   id="experience"
   data-reveal
-  class="group scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+  class="group/reveal scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
 >
   <div class:list={["mb-9 flex items-baseline justify-between gap-6", REVEAL]}>
     <h2 class="text-meta text-amber uppercase">Experience</h2>
@@ -24,7 +24,7 @@ import { REVEAL } from "@/lib/helpers";
     <span
       data-line
       aria-hidden="true"
-      class="absolute top-[0.5lh] -bottom-[0.5lh] left-1/2 col-start-1 col-end-2 w-px sm:col-start-2 sm:col-end-3 origin-top bg-ink-700 text-h4 not-group-data-shown:scale-y-0 group-data-shown:animate-draw group-data-shown:[animation-delay:var(--reveal-delay,0s)]"
+      class="absolute top-[0.5lh] -bottom-[0.5lh] left-1/2 col-start-1 col-end-2 w-px sm:col-start-2 sm:col-end-3 origin-top bg-ink-700 text-h4 not-group-data-shown/reveal:scale-y-0 group-data-shown/reveal:animate-draw group-data-shown/reveal:[animation-delay:var(--reveal-delay,0s)]"
       style={`grid-row: 1 / ${EXPERIENCE.length}`}
     ></span>
     {EXPERIENCE.map((entry, i) => (
