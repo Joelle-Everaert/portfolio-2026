@@ -1,7 +1,6 @@
 ---
 import { getImage } from "astro:assets";
 import { ProjectList } from "@/components/ProjectList";
-import { REVEAL } from "@/lib/helpers";
 import { PROJECTS } from "@/lib/projects";
 
 const projects = await Promise.all(
@@ -14,11 +13,10 @@ const projects = await Promise.all(
 
 <section
   id="projects"
-  data-reveal
-  class="group/reveal scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+  class="scroll-mt-18 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
 >
-  <h2 class:list={["mb-9 text-meta text-amber uppercase", REVEAL]}>Projects</h2>
-  <div class={REVEAL} style="--i: 1">
-    <ProjectList client:visible projects={projects} />
-  </div>
+  <h2 data-reveal class="mb-9 text-meta text-amber uppercase">
+    Projects
+  </h2>
+  <ProjectList client:visible projects={projects} />
 </section>

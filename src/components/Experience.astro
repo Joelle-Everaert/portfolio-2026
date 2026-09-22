@@ -1,15 +1,13 @@
 ---
 import { CV } from "@/lib/contact";
 import { EXPERIENCE } from "@/lib/experience";
-import { REVEAL } from "@/lib/helpers";
 ---
 
 <section
   id="experience"
-  data-reveal
-  class="group/reveal scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+  class="scroll-mt-18 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
 >
-  <div class:list={["mb-9 flex items-baseline justify-between gap-6", REVEAL]}>
+  <div data-reveal class="mb-9 flex items-baseline justify-between gap-6">
     <h2 class="text-meta text-amber uppercase">Experience</h2>
     <a
       href={CV}
@@ -25,16 +23,14 @@ import { REVEAL } from "@/lib/helpers";
     <span
       data-line
       aria-hidden="true"
-      class="absolute top-[0.5lh] -bottom-[0.5lh] left-1/2 col-start-1 col-end-2 w-px sm:col-start-2 sm:col-end-3 origin-top bg-ink-700 text-h4 not-group-data-shown/reveal:scale-y-0 group-data-shown/reveal:animate-draw group-data-shown/reveal:[animation-delay:var(--reveal-delay,0s)]"
+      class="absolute top-[0.5lh] -bottom-[0.5lh] left-1/2 col-start-1 col-end-2 w-px sm:col-start-2 sm:col-end-3 bg-ink-700 text-h4"
       style={`grid-row: 1 / ${EXPERIENCE.length}`}
     ></span>
     {EXPERIENCE.map((entry, i) => (
       <li
-        class:list={[
-          "group/entry col-span-full grid grid-cols-subgrid pb-10 last:pb-0",
-          REVEAL,
-        ]}
-        style={`--i: ${i + 1}`}
+        data-reveal
+        class="group/entry col-span-full grid grid-cols-subgrid pb-10 last:pb-0"
+        style={`--delay: ${i * 100}ms`}
       >
         <span class="col-start-2 row-start-1 self-center text-meta tracking-slight text-sand-600 group-first-of-type/entry:font-semibold group-first-of-type/entry:text-amber sm:col-start-1 sm:self-start sm:pt-0.5 sm:text-right sm:text-small sm:leading-tight">
           {entry.dates}

@@ -39,7 +39,7 @@ export function Header() {
     // No transform on the header itself: it would trap the fixed menu drawer inside it.
     <header className="sticky top-0 z-40 bg-ink-950 sm:static sm:bg-transparent">
       {/* The nav comes first so the burger button precedes the drawer links in tab order. */}
-      <nav className="relative z-10 mx-auto flex max-w-shell animate-rise items-center justify-end px-5 py-4 [animation-delay:100ms] [animation-duration:800ms] sm:px-8 sm:py-7 sm:text-base">
+      <nav className="relative z-10 mx-auto flex max-w-shell animate-rise items-center justify-end px-5 py-4 [animation-delay:100ms] sm:px-8 sm:py-7 sm:text-base">
         <div className="hidden items-center gap-7 sm:flex">
           {SECTIONS.map((id) => (
             <a

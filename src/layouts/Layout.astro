@@ -22,35 +22,50 @@ const { title } = Astro.props;
       rel="stylesheet"
     />
     <title>{title}</title>
+    <script is:inline>
+      // Reveal styles only hide content when the observer can show it again.
+      if ("IntersectionObserver" in window)
+        document.documentElement.classList.add("js");
+    </script>
   </head>
   <body>
     <slot />
     <script>
-      // A section already on screen at load continues the Hero sequence,
+      // An element already on screen at load continues the Hero sequence,
       // whose last item starts at 1050ms, instead of racing it.
       const HERO_SEQUENCE_MS = 1200;
+      const TARGETS = "[data-reveal], [data-line]";
+
+      const show = (el: HTMLElement) => {
+        const wait = HERO_SEQUENCE_MS - Number(document.timeline.currentTime);
+        if (wait > 0) el.style.setProperty("--reveal-wait", `${wait}ms`);
+        el.setAttribute("data-shown", "");
+        observer.unobserve(el);
+      };
 
       const observer = new IntersectionObserver(
         (entries) => {
-          for (const entry of entries) {
-            if (!entry.isIntersecting) continue;
-            const wait =
-              HERO_SEQUENCE_MS - Number(document.timeline.currentTime);
-            if (wait > 0) {
-              (entry.target as HTMLElement).style.setProperty(
-                "--reveal-delay",
-                `${wait}ms`,
-              );
-            }
-            entry.target.setAttribute("data-shown", "");
-            observer.unobserve(entry.target);
-          }
+          for (const entry of entries)
+            if (entry.isIntersecting) show(entry.target as HTMLElement);
         },
-        { rootMargin: "0px 0px -15% 0px" },
+        { threshold: 0.12, rootMargin: "0px 0px -8% 0px" },
       );
       document
-        .querySelectorAll("[data-reveal]")
+        .querySelectorAll<HTMLElement>(TARGETS)
         .forEach((el) => observer.observe(el));
+
+      // At the very bottom, the last elements may never cross the -8% margin.
+      addEventListener(
+        "scroll",
+        () => {
+          const root = document.documentElement;
+          if (innerHeight + scrollY < root.scrollHeight - 2) return;
+          document
+            .querySelectorAll<HTMLElement>(`:is(${TARGETS}):not([data-shown])`)
+            .forEach(show);
+        },
+        { passive: true },
+      );
     </script>
   </body>
 </html>

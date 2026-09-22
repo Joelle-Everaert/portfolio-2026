@@ -1,10 +1,14 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import type { PROJECTS } from "@/lib/projects";
 import { cn } from "@/lib/utils";
 
 type Project = Omit<(typeof PROJECTS)[number], "image"> & { image: string };
 
 const isWide = () => window.matchMedia("(min-width: 900px)").matches;
+
+// Rows enter one after the other, see [data-reveal] in global.css.
+const revealDelay = (i: number) =>
+  ({ "--delay": `${i * 100}ms` }) as CSSProperties;
 
 const Description = ({ project }: { project: Project }) => (
   <p className="text-caption text-pretty text-sand-400">
@@ -26,6 +30,8 @@ export function ProjectList({ projects }: { projects: Project[] }) {
               key={project.title}
               onMouseEnter={() => isWide() && setActive(i)}
               onClick={() => setActive(i)}
+              data-reveal
+              style={revealDelay(i)}
               className="group"
             >
               <div className="relative grid grid-cols-[48px_minmax(0,1fr)] items-baseline gap-x-6 py-6 transition-transform duration-300 wide:group-hover:translate-x-3">
@@ -98,7 +104,11 @@ export function ProjectList({ projects }: { projects: Project[] }) {
         })}
       </ol>
 
-      <div className="sticky top-24 hidden flex-col gap-5 wide:flex">
+      <div
+        data-reveal
+        style={revealDelay(1)}
+        className="sticky top-24 hidden flex-col gap-5 wide:flex"
+      >
         <a
           href={current.url}
           target="_blank"

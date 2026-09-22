@@ -1,21 +1,19 @@
 ---
-import { REVEAL } from "@/lib/helpers";
 import { LANGUAGES, SKILLS } from "@/lib/skills";
 ---
 
 <section
   id="skills"
-  data-reveal
-  class="group/reveal scroll-mt-16 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
+  class="scroll-mt-18 border-b border-ink-800 py-13 sm:scroll-mt-0 sm:py-18"
 >
-  <h2 class:list={["mb-9 text-meta text-amber uppercase", REVEAL]}>Skills</h2>
+  <h2 data-reveal class="mb-9 text-meta text-amber uppercase">
+    Skills
+  </h2>
   <ul
     role="list"
-    class:list={[
-      "flex max-w-skills flex-wrap items-baseline gap-x-6 gap-y-3 font-display",
-      REVEAL,
-    ]}
-    style="--i: 1"
+    data-reveal
+    class="flex max-w-skills flex-wrap items-baseline gap-x-6 gap-y-3 font-display"
+    style="--delay: 100ms"
   >
     {SKILLS.map(({ name, featured }) => (
       <li
@@ -30,7 +28,7 @@ import { LANGUAGES, SKILLS } from "@/lib/skills";
       </li>
     ))}
   </ul>
-  <p class:list={["mt-8 text-small text-sand-600", REVEAL]} style="--i: 2">
+  <p data-reveal class="mt-8 text-small text-sand-600" style="--delay: 200ms">
     {LANGUAGES.join(" · ")}
   </p>
 </section>
