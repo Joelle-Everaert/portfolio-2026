@@ -9,9 +9,9 @@ export const PROJECTS = [
     meta: "Side project · Web app · 2026",
     url: "https://lookout.joelle-everaert.com/ai",
     image: lookout,
-    alt: "Lookout's AI feed listing Hacker News and Lobsters articles sorted by topic",
+    alt: "Lookout's AI feed listing articles sorted by topic",
     description:
-      "Tech-watch app I built for myself: articles from Hacker News and Lobsters sorted by topic, with an LLM that summarises each one in three points.",
+      "Tech-watch app I built for myself: RSS feeds grouped by topic (AI, front-end, back-end, tech, video games), with an LLM that summarises each article in three points.",
     stack: ["Next.js", "TypeScript", "Tailwind CSS", "LLM APIs"],
   },
   {
