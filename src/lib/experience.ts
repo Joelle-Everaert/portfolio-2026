@@ -5,6 +5,7 @@ export const EXPERIENCE = [
     company: "Mbrella",
     url: "https://www.mbrella.eu",
     place: "Brussels, remote",
+    stack: ["React", "React Native", "Expo", "TypeScript", "Ant Design"],
   },
   {
     dates: "2021 — 2022",

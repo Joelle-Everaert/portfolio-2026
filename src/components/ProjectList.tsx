@@ -11,9 +11,25 @@ const revealDelay = (i: number) =>
   ({ "--delay": `${i * 100}ms` }) as CSSProperties;
 
 const Description = ({ project }: { project: Project }) => (
-  <p className="text-caption text-pretty text-sand-400">
-    {project.description}
-  </p>
+  <div className="grid gap-5">
+    <p className="text-caption text-pretty text-sand-400">
+      {project.description}
+    </p>
+    <ul
+      aria-label="Stack"
+      className="flex flex-wrap items-baseline gap-y-2 border-t border-ink-800 pt-4 text-eyebrow tracking-wider text-sand-500 uppercase"
+    >
+      {project.stack.map((tech, i) => (
+        <li
+          key={tech}
+          className="animate-fade-up before:px-2.5 before:text-amber/60 before:content-['/'] first:before:hidden"
+          style={{ animationDelay: `${150 + i * 60}ms` }}
+        >
+          {tech}
+        </li>
+      ))}
+    </ul>
+  </div>
 );
 
 export function ProjectList({ projects }: { projects: Project[] }) {

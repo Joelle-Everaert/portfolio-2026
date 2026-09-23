@@ -64,6 +64,18 @@ import { EXPERIENCE } from "@/lib/experience";
               {entry.description}
             </p>
           )}
+          {entry.stack && (
+            <ul
+              aria-label="Stack"
+              class="mt-3 flex flex-wrap items-baseline gap-y-2 text-eyebrow tracking-wider text-sand-500 uppercase"
+            >
+              {entry.stack.map((tech) => (
+                <li class="before:px-2.5 before:text-amber/60 before:content-['/'] first:before:hidden">
+                  {tech}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </li>
     ))}
