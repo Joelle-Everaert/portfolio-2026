@@ -44,6 +44,9 @@
   --text-h4: 18px;
   --text-h4--line-height: 1.1;
   --text-h4--letter-spacing: -0.015em;
+  --text-skill: clamp(16px, 1.9vw, 22px);
+  --text-skill--line-height: 1.1;
+  --text-skill--letter-spacing: -0.02em;
   --text-h3: clamp(26px, 3.4vw, 40px);
   --text-h3--line-height: 1;
   --text-h3--letter-spacing: -0.025em;
@@ -60,6 +63,7 @@
 
   --container-shell: 1120px;
   --container-prose: 520px;
+  --container-skills: 960px;
 
   --shadow-preview: 0 40px 80px -40px oklch(0 0 0 / 0.9);
   --ease-reveal: cubic-bezier(0.2, 0.7, 0.2, 1);

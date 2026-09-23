@@ -13,6 +13,7 @@ export const cn = createCn({
             "caption",
             "body",
             "lead",
+            "skill",
             "h4",
             "h3",
             "h2",

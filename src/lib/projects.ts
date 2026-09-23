@@ -12,7 +12,6 @@ export const PROJECTS = [
     alt: "Lookout's AI feed listing Hacker News and Lobsters articles sorted by topic",
     description:
       "Tech-watch app I built for myself: articles from Hacker News and Lobsters sorted by topic, with an LLM that summarises each one in three points.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "LLM APIs"],
   },
   {
     title: "Vitalessence",
@@ -22,7 +21,6 @@ export const PROJECTS = [
     alt: "Vitalessence homepage with a yoga photo in the grass and the coach's introduction",
     description:
       "Showcase site for a Brussels yoga and plant-based nutrition coach, with appointment booking.",
-    stack: ["Astro", "React", "Tailwind CSS", "Cal.com", "Resend"],
   },
   {
     title: "Friends League",
@@ -32,7 +30,6 @@ export const PROJECTS = [
     alt: "Friends League match list showing World Cup 2026 scores with team flags",
     description:
       "World Cup 2026 prediction game: private leagues, bets on every match, bonuses and a live ranking. Google/Apple auth, i18n in EN, FR and NL.",
-    stack: ["React", "TypeScript", "TanStack Query", "Capacitor", "Django"],
   },
   {
     title: "Portfolio 2024",
@@ -42,6 +39,5 @@ export const PROJECTS = [
     alt: "Hero of the 2024 portfolio: name and job title over a glowing blue grid",
     description:
       "Previous version of this site: one-page portfolio built with React, Vite, Tailwind and Styled Components, with scroll animations and an experience timeline.",
-    stack: ["React", "Vite", "Tailwind CSS", "Styled Components"],
   },
 ];
