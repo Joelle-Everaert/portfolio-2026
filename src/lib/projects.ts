@@ -1,9 +1,27 @@
+import murmur from "@/assets/projects/murmur-studio.png";
 import lookout from "@/assets/projects/lookout-feed.png";
 import vitalessence from "@/assets/projects/vitalessence.png";
 import friendsLeague from "@/assets/projects/friends-league-matches.png";
 import portfolio2024 from "@/assets/projects/portfolio-2024-hero.png";
 
 export const PROJECTS = [
+  {
+    title: "Murmur",
+    meta: "Side project · Web app · 2026",
+    url: "https://murmur.joelle-everaert.com/",
+    image: murmur,
+    alt: "Murmur's studio with a text prompt, scene presets and a dotted particle sphere next to the audio player",
+    description:
+      "Mini voice studio on the ElevenLabs API: text to speech with audio tags, word-by-word highlighting and a session history, around a Canvas particle sphere that reacts to the voice.",
+    stack: [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Motion",
+      "D3",
+      "ElevenLabs API",
+    ],
+  },
   {
     title: "Lookout",
     meta: "Side project · Web app · 2026",
